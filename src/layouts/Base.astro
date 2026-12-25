@@ -53,6 +53,7 @@ const { title = "Mona's Bookmark Manager App" } = Astro.props;
         --border: #8883;
         --muted: color-mix(in srgb, currentColor 60%, transparent);
         --radius: 0.6rem;
+        --surface: color-mix(in srgb, Canvas 97%, var(--accent) 3%);
         --font-body: 'Monaspace Neon', ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
         --font-head: 'Monaspace Xenon', 'Monaspace Neon', ui-monospace, monospace;
       }
@@ -63,17 +64,29 @@ const { title = "Mona's Bookmark Manager App" } = Astro.props;
         max-width: 40rem;
         margin: 0 auto;
         padding: 2.5rem 1.25rem 4rem;
+        color: CanvasText;
+        background:
+          radial-gradient(ellipse at 50% 0, color-mix(in srgb, var(--accent) 9%, transparent), transparent 34rem),
+          Canvas;
       }
-      header { margin-bottom: 1.5rem; }
-      h1 { margin: 0 0 0.25rem; font-size: 1.75rem; font-family: var(--font-head); letter-spacing: -0.01em; }
+      header { margin-bottom: 1.75rem; }
+      h1 { margin: 0 0 0.35rem; font-size: clamp(1.45rem, 5vw, 1.85rem); font-family: var(--font-head); letter-spacing: -0.025em; }
       .tagline { margin: 0; color: var(--muted); }
+      code { font-family: var(--font-body); }
 
+      .bookmark-app {
+        padding: 1.25rem;
+        border: 1px solid var(--border);
+        border-radius: calc(var(--radius) + 0.25rem);
+        background: var(--surface);
+        box-shadow: 0 1rem 2.5rem color-mix(in srgb, CanvasText 8%, transparent);
+      }
       form {
         display: flex;
         flex-wrap: wrap;
         gap: 0.5rem;
         align-items: end;
-        margin: 1.5rem 0 0.5rem;
+        margin: 0 0 0.5rem;
       }
       .field { display: flex; flex-direction: column; gap: 0.35rem; flex: 1 1 16rem; }
       label { font-size: 0.85rem; font-weight: 600; }
@@ -87,6 +100,7 @@ const { title = "Mona's Bookmark Manager App" } = Astro.props;
       }
       input:focus-visible,
       button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      input:focus-visible { border-color: var(--accent); }
       button {
         padding: 0.6rem 1rem;
         border: 1px solid transparent;
@@ -99,6 +113,8 @@ const { title = "Mona's Bookmark Manager App" } = Astro.props;
       }
       button:hover { filter: brightness(1.05); }
       .hint { margin: 0 0 1.5rem; font-size: 0.8rem; color: var(--muted); }
+      .form-message { min-height: 1.3em; margin: -1rem 0 1rem; font-size: 0.8rem; color: var(--muted); }
+      .form-message:empty { display: none; }
 
       #list-header {
         display: flex;
@@ -107,6 +123,7 @@ const { title = "Mona's Bookmark Manager App" } = Astro.props;
         gap: 0.75rem;
         margin: 0.5rem 0;
       }
+      #list-header[hidden] { display: none; }
       .list-title { margin: 0; font-size: 1rem; font-family: var(--font-head); }
       .clear {
         background: transparent;
@@ -128,9 +145,13 @@ const { title = "Mona's Bookmark Manager App" } = Astro.props;
         border: 1px solid var(--border);
         border-radius: var(--radius);
       }
-      .bookmark .url { flex: 1 1 12rem; overflow-wrap: anywhere; }
+      .bookmark { background: color-mix(in srgb, Canvas 55%, transparent); }
+      .bookmark-content { display: flex; flex: 1 1 12rem; flex-wrap: wrap; align-items: center; min-width: 0; }
+      .bookmark .url { overflow-wrap: anywhere; color: inherit; text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent); text-underline-offset: 0.2em; }
+      .bookmark .url:hover { color: var(--accent); }
+      .bookmark .separator { white-space: pre; color: var(--muted); }
       .bookmark .slug {
-        font-family: ui-monospace, "SF Mono", monospace;
+        font-family: var(--font-body);
         font-size: 0.85rem;
         padding: 0.15rem 0.5rem;
         border-radius: 999px;
@@ -152,8 +173,13 @@ const { title = "Mona's Bookmark Manager App" } = Astro.props;
         border: 1px dashed var(--border);
         border-radius: var(--radius);
       }
+      .empty[hidden] { display: none; }
 
       footer { margin-top: 2.5rem; font-size: 0.8rem; color: var(--muted); }
+      @media (max-width: 32rem) {
+        body { padding: 1.5rem 1rem 3rem; }
+        .bookmark-app { padding: 1rem; }
+      }
     </style>
   </head>
   <body>
